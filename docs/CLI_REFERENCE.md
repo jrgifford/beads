@@ -10,6 +10,7 @@
 - [Dependencies & Labels](#dependencies--labels)
 - [Filtering & Search](#filtering--search)
 - [Advanced Operations](#advanced-operations)
+- [External Integrations](#external-integrations)
 - [Molecular Chemistry](#molecular-chemistry)
 - [Database Management](#database-management)
 - [Editor Integration](#editor-integration)
@@ -417,6 +418,63 @@ bd admin reset --force
 **Important:** If you want a complete clean slate (including remote data), see [Troubleshooting: Old data returns after reset](TROUBLESHOOTING.md#old-data-returns-after-reset).
 
 **Note:** The `--hard` and `--skip-init` flags mentioned in some discussions were never implemented. Use `--force` to perform the reset.
+
+## External Integrations
+
+### GitHub Issues
+
+Synchronize issues between beads and GitHub Issues. See [GITHUB_INTEGRATION.md](GITHUB_INTEGRATION.md) for full documentation.
+
+```bash
+# Configure GitHub access
+bd config set github.owner "your-org"
+bd config set github.repo "your-repo"
+bd config set github.token "ghp_..."
+# OR: export GITHUB_TOKEN="ghp_..."
+
+# Sync commands
+bd github sync --pull                    # Import issues from GitHub
+bd github sync --push                    # Export issues to GitHub
+bd github sync                           # Bidirectional sync (pull then push)
+bd github sync --dry-run                 # Preview changes
+
+# Conflict resolution
+bd github sync --prefer-local            # Local wins on conflicts
+bd github sync --prefer-github           # GitHub wins on conflicts
+
+# Filter options
+bd github sync --pull --state open       # Import only open issues
+bd github sync --push --create-only      # Push new issues only
+
+# Status and linking
+bd github status                         # Show sync status
+bd github link <id> <github-url>         # Manually link issue to GitHub
+```
+
+### Jira
+
+Synchronize issues between beads and Jira.
+
+```bash
+# Configure Jira access
+bd config set jira.url "https://company.atlassian.net"
+bd config set jira.project "PROJ"
+bd config set jira.api_token "YOUR_TOKEN"
+bd config set jira.username "your_email@company.com"
+
+# Sync commands (same pattern as GitHub)
+bd jira sync --pull                      # Import issues from Jira
+bd jira sync --push                      # Export issues to Jira
+bd jira sync                             # Bidirectional sync
+bd jira sync --dry-run                   # Preview changes
+
+# Conflict resolution
+bd jira sync --prefer-local              # Local wins on conflicts
+bd jira sync --prefer-jira               # Jira wins on conflicts
+
+# Status
+bd jira status                           # Show sync status
+```
 
 ## Molecular Chemistry
 
